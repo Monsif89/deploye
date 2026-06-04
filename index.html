@@ -69,6 +69,118 @@
             <div id="searchResults" class="search-results"></div>
         </div>
     </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <h2>Abonnez-vous à notre Newsletter</h2>
+            <p>Recevez les dernières actualités médicales et conseils de santé</p>
+            <form id="newsletterForm" class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="Votre email..." required>
+                <button type="submit" class="btn btn-primary">S'abonner</button>
+            </form>
+            <div id="newsletterMessage" class="form-message"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <h2 class="section-title">Galerie - Nos Installations</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="urgences">
+                <div class="gallery-image">🏥</div>
+                <h3>Service d'Urgences</h3>
+                <p>Équipement moderne 24h/24</p>
+            </div>
+            <div class="gallery-item" data-category="consultation">
+                <div class="gallery-image">👨‍⚕️</div>
+                <h3>Salles de Consultation</h3>
+                <p>Confortables et bien équipées</p>
+            </div>
+            <div class="gallery-item" data-category="laboratoire">
+                <div class="gallery-image">🧬</div>
+                <h3>Laboratoire</h3>
+                <p>Analyses rapides et précises</p>
+            </div>
+            <div class="gallery-item" data-category="chirurgie">
+                <div class="gallery-image">🏥</div>
+                <h3>Bloc Opératoire</h3>
+                <p>Technologie de pointe</p>
+            </div>
+            <div class="gallery-item" data-category="imagerie">
+                <div class="gallery-image">🩻</div>
+                <h3>Imagerie Médicale</h3>
+                <p>Scanner, IRM, Radiographie</p>
+            </div>
+            <div class="gallery-item" data-category="pharmacie">
+                <div class="gallery-image">💊</div>
+                <h3>Pharmacie</h3>
+                <p>Large sélection de médicaments</p>
+            </div>
+        </div>
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="urgences">Urgences</button>
+            <button class="filter-btn" data-filter="consultation">Consultation</button>
+            <button class="filter-btn" data-filter="laboratoire">Laboratoire</button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2 class="section-title">Questions Fréquentes</h2>
+        <div class="faq-container">
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h3>Comment prendre un rendez-vous?</h3>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Vous pouvez prendre un rendez-vous en remplissant le formulaire "Prendre un Rendez-vous" ou en appelant le +33 1 23 45 67 89. Les créneaux disponibles sont affichés en temps réel.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h3>Quels sont vos horaires d'ouverture?</h3>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Notre hôpital est ouvert 24 heures sur 24, 7 jours sur 7. Le service d'urgence fonctionne en continu. Les consultations spécialisées sont disponibles du lundi au vendredi de 08h à 18h.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h3>Acceptez-vous tous les types d'assurance?</h3>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Oui, nous acceptons tous les types d'assurance maladie. Nous pouvons aussi vous aider pour les démarches de remboursement. Consultez notre centre administratif pour plus de détails.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h3>Y a-t-il un parking disponible?</h3>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Oui, nous disposons d'un grand parking gratuit avec 500 places. Des places PMR sont également réservées près de l'entrée principale.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h3>Proposez-vous des services de téléconsultation?</h3>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Oui, nous proposons des téléconsultations avec nos médecins pour certains types de consultations. Contactez-nous pour savoir si votre cas est éligible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <section class="services" id="services">
         <h2 class="section-title">Nos Services</h2>
         <div class="services-grid">
@@ -572,6 +684,209 @@
                 openServiceModal(title, description);
             });
         });
+
+        // ========== Newsletter Subscription ==========
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterMessage = document.getElementById('newsletterMessage');
+
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('newsletterEmail').value;
+                
+                if (email) {
+                    newsletterMessage.textContent = '✓ Merci! Vous êtes abonné.';
+                    newsletterMessage.style.color = '#28a745';
+                    newsletterMessage.style.display = 'block';
+                    
+                    newsletterForm.reset();
+                    showToast('Email ajouté à notre newsletter!');
+                    
+                    setTimeout(() => {
+                        newsletterMessage.style.display = 'none';
+                    }, 4000);
+                }
+            });
+        }
+
+        // ========== Gallery Filters ==========
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.animation = 'fadeInUp 0.4s ease forwards';
+                        }, 10);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ========== Accordion Toggle ==========
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            const accordion = header.parentElement;
+
+            // Close other accordions
+            document.querySelectorAll('.accordion').forEach(acc => {
+                if (acc !== accordion) {
+                    acc.classList.remove('active');
+                    acc.querySelector('.accordion-content').style.maxHeight = null;
+                    acc.querySelector('.accordion-icon').textContent = '+';
+                }
+            });
+
+            // Toggle current accordion
+            accordion.classList.toggle('active');
+
+            if (accordion.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.textContent = '−';
+            } else {
+                content.style.maxHeight = null;
+                icon.textContent = '+';
+            }
+        }
+
+        // ========== Scroll Animation Counter ==========
+        function countUp(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // ========== Parallax Scroll Effect ==========
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+            }
+        });
+
+        // ========== Print Page Functionality ==========
+        function printPage() {
+            window.print();
+        }
+
+        // ========== Share to Social Media ==========
+        function shareToSocial(platform) {
+            const url = window.location.href;
+            const title = 'MediCare - Site web moderne d\'hôpital';
+            let shareUrl = '';
+
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+                    break;
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+                showToast(`Partage sur ${platform} en cours...`);
+            }
+        }
+
+        // ========== Add Share Buttons to Footer ==========
+        function addShareButtons() {
+            const footerLinks = document.querySelector('.footer-links');
+            if (footerLinks && !document.querySelector('.share-buttons')) {
+                const shareDiv = document.createElement('div');
+                shareDiv.className = 'share-buttons';
+                shareDiv.innerHTML = `
+                    <span>Partager: </span>
+                    <button onclick="shareToSocial('facebook')" title="Partager sur Facebook">f</button>
+                    <button onclick="shareToSocial('twitter')" title="Partager sur Twitter">𝕏</button>
+                    <button onclick="shareToSocial('linkedin')" title="Partager sur LinkedIn">in</button>
+                    <button onclick="shareToSocial('whatsapp')" title="Partager sur WhatsApp">💬</button>
+                `;
+                footerLinks.parentElement.appendChild(shareDiv);
+            }
+        }
+
+        // Initialize share buttons
+        addShareButtons();
+
+        // ========== Form Validation Enhanced ==========
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const regex = /^[\d\s\-\+\(\)]{10,}$/;
+            return regex.test(phone);
+        }
+
+        // Add real-time validation to appointment form
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+
+        if (emailInput) {
+            emailInput.addEventListener('change', function() {
+                if (!validateEmail(this.value)) {
+                    this.style.borderColor = '#ff6b6b';
+                    showToast('Email invalide');
+                } else {
+                    this.style.borderColor = '#28a745';
+                }
+            });
+        }
+
+        if (phoneInput) {
+            phoneInput.addEventListener('change', function() {
+                if (!validatePhone(this.value)) {
+                    this.style.borderColor = '#ff6b6b';
+                    showToast('Téléphone invalide');
+                } else {
+                    this.style.borderColor = '#28a745';
+                }
+            });
+        }
+
+        // ========== Lazy Loading Images ==========
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.add('loaded');
+                    observer.unobserve(img);
+                }
+            });
+        });
+
+        document.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
     </script>
 </body>
 </html>
