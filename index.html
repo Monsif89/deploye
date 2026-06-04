@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hôpital Moderne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">+</div>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#medecins">Médecins</a></li>
+                <li><a href="#appointment">Rendez-vous</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn-appointment" onclick="scrollToAppointment()">Prendre RDV</button>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Bienvenue à MediCare</h1>
+            <p>Votre santé est notre priorité. Services médicaux de qualité 24h/24, 7j/7</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToAppointment()">Prendre un Rendez-vous</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">En Savoir Plus</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🏥</div>
+                <h3>Urgences</h3>
+                <p>Service d'urgence disponible 24h/24 avec équipes spécialisées</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">👨‍⚕️</div>
+                <h3>Consultations</h3>
+                <p>Consultations avec médecins généralistes et spécialistes</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏥</div>
+                <h3>Chirurgie</h3>
+                <p>Procédures chirurgicales avec équipement moderne</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🧬</div>
+                <h3>Laboratoire</h3>
+                <p>Analyses et tests de diagnostic avancés</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🩺</div>
+                <h3>Imagerie Médicale</h3>
+                <p>Radiologie, IRM, Scanner et échographie</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">💊</div>
+                <h3>Pharmacie</h3>
+                <p>Pharmacie complète avec conseil pharmaceutique</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="medecins">
+        <div class="doctors-container">
+            <h2 class="section-title">Notre Équipe Médicale</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Jean Martin</h3>
+                        <div class="doctor-specialty">Cardiologue</div>
+                        <p>20 ans d'expérience en cardiologie</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Marie Dubois</h3>
+                        <div class="doctor-specialty">Pédiatre</div>
+                        <p>Spécialiste en santé de l'enfant</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Pierre Blanc</h3>
+                        <div class="doctor-specialty">Neurologue</div>
+                        <p>Maître en neurologie et neurosciences</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sophie Leclerc</h3>
+                        <div class="doctor-specialty">Dermatologue</div>
+                        <p>Spécialiste en dermatologie esthétique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <h2 class="section-title">Prendre un Rendez-vous</h2>
+        <div class="success-message" id="successMessage">
+            ✓ Votre rendez-vous a été soumis avec succès! Nous vous contactons bientôt.
+        </div>
+        <form id="appointmentForm">
+            <div class="form-group">
+                <label for="name">Nom Complet</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="doctor">Choisir un Médecin</label>
+                <select id="doctor" name="doctor" required>
+                    <option value="">-- Sélectionner un médecin --</option>
+                    <option value="cardiologue">Dr. Jean Martin (Cardiologue)</option>
+                    <option value="pediatre">Dr. Marie Dubois (Pédiatre)</option>
+                    <option value="neurologue">Dr. Pierre Blanc (Neurologue)</option>
+                    <option value="dermatologue">Dr. Sophie Leclerc (Dermatologue)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Date du Rendez-vous</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message (Optionnel)</label>
+                <textarea id="message" name="message"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Confirmer le Rendez-vous</button>
+        </form>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Témoignages de nos Patients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Excellent service et équipe très professionnelle. Je recommande MediCare!"</p>
+                    <div class="testimonial-author">- Jean Dupont</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Les médecins sont attentifs et l'accueil est chaleureux. Très satisfait de ma visite."</p>
+                    <div class="testimonial-author">- Marie Laurent</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Service 24h/24 très réactif. Merci pour votre aide lors de mon urgence!"</p>
+                    <div class="testimonial-author">- Pierre Moreau</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 4rem 2rem; background: #f0f4f8; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Nous Contacter</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div>
+                    <h3 style="color: #0066cc; margin-bottom: 0.5rem;">📍 Adresse</h3>
+                    <p>123 Rue de la Santé, 75000 Paris</p>
+                </div>
+                <div>
+                    <h3 style="color: #0066cc; margin-bottom: 0.5rem;">📞 Téléphone</h3>
+                    <p>+33 1 23 45 67 89</p>
+                </div>
+                <div>
+                    <h3 style="color: #0066cc; margin-bottom: 0.5rem;">📧 Email</h3>
+                    <p>contact@medicare.fr</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MediCare Hôpital. Tous droits réservés.</p>
+        <div class="footer-links">
+            <a href="#accueil">Accueil</a>
+            <a href="#services">Services</a>
+            <a href="#medecins">Médecins</a>
+            <a href="#appointment">Rendez-vous</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.8;">Votre santé est notre mission</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll to appointment section
+        function scrollToAppointment() {
+            document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        const appointmentForm = document.getElementById('appointmentForm');
+        const successMessage = document.getElementById('successMessage');
+
+        appointmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const doctor = document.getElementById('doctor').value;
+            const date = document.getElementById('date').value;
+
+            // Validate form
+            if (name && email && phone && doctor && date) {
+                // Show success message
+                successMessage.style.display = 'block';
+
+                // Reset form
+                appointmentForm.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+
+                // Log form data (in a real application, this would be sent to a server)
+                console.log('Rendez-vous soumis:', {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    doctor: doctor,
+                    date: date
+                });
+            }
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .doctor-card, .testimonial').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            observer.observe(el);
+        });
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</body>
+</html>
